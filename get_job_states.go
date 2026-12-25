@@ -15,7 +15,7 @@ type GetJobStatesResponse struct {
 	States map[string]string `json:"states"`
 }
 
-// GetJobStates query job states for a list of jobs
+// GetJobStates queries job states for a list of jobs
 func (c *Client) GetJobStates(ctx context.Context, getJobStatesReq GetJobStatesRequest, opts ...RequestOption) (*GetJobStatesResponse, http.Header, error) {
 	path := constructPath("/stacks/%s/jobs/get-states", getJobStatesReq.StackKey)
 	req, err := c.newRequest(ctx, http.MethodPost, path, getJobStatesReq, opts...)

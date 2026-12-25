@@ -17,7 +17,7 @@ type GetJobResponse struct {
 	Command string            `json:"command"`
 }
 
-// GetJob return Job's runtime data (env and command) for a single job.
+// GetJob returns the runtime data (env and command) for a single job.
 func (c *Client) GetJob(ctx context.Context, getJobReq GetJobRequest, opts ...RequestOption) (*GetJobResponse, http.Header, error) {
 	path := constructPath("/stacks/%s/jobs/%s", getJobReq.StackKey, getJobReq.JobUUID)
 	req, err := c.newRequest(ctx, http.MethodGet, path, nil, opts...)
