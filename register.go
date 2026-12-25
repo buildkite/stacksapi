@@ -12,7 +12,7 @@ type RegisterStackRequest struct {
 	Key      string            `json:"key,omitempty"`       // The key to call the stack. Required.
 	Type     StackType         `json:"type,omitempty"`      // A type for the stack. Required.
 	QueueKey string            `json:"queue_key,omitempty"` // The key of a queue for the stack to listen to. Required
-	Metadata map[string]string `json:"metadata"`            // Key-value metadata to associate with the queue. Required, but can be empty
+	Metadata map[string]string `json:"metadata"`            // Key-value metadata to associate with the stack. Required, but can be empty
 }
 
 // RegisterStackResponse is the output type for [RegisterStack]. It contains all the information about a registered stack
